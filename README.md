@@ -56,7 +56,7 @@ See `scripts/run-local.sh` (UI and database tests only).
 ## Test results (28 December 2026)
 | What | Result |
 |---|---|
-| TestNG UI + database | 35 passed, 0 failed (OpenJDK 21, TestNG 7.5, headless Firefox, MariaDB) |
+| TestNG UI + database | 46 passed, 0 failed, 0 skipped (OpenJDK 21, TestNG 7.5, headless Firefox, MariaDB) |
 | Postman collection (Newman) | 11 requests, 39 assertions, 0 failed |
 | Failure screenshot | Checked with a temporary failing test |
 | REST Assured, Cucumber, Maven build, Chrome, MySQL, Jenkins, GitHub Actions | **Not run** |
