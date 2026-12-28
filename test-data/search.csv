@@ -1,0 +1,4 @@
+case,term,expected
+TC_SRH_01 exact name,Wireless Mouse,Wireless Mouse
+TC_SRH_02 partial lower case,key,Mechanical Keyboard
+TC_SRH_03 unavailable,Laptop,

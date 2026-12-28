@@ -1,0 +1,6 @@
+case,name,address,city,pincode,expected
+TC_CHK_01 missing name,,12 Beach Road,Chennai,600001,All fields are required
+TC_CHK_02 missing address,Asha,,Chennai,600001,All fields are required
+TC_CHK_03 missing city,Asha,12 Beach Road,,600001,All fields are required
+TC_CHK_04 missing pincode,Asha,12 Beach Road,Chennai,,All fields are required
+TC_CHK_05 bad pincode,Asha,12 Beach Road,Chennai,60001,Enter a valid 6-digit PIN code

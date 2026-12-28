@@ -1,0 +1,7 @@
+case,name,email,password,expected
+TC_REG_02 invalid email,Asha,asha.shop.test,Passw0rd!,Enter a valid email address
+TC_REG_03 short password,Asha,asha@shop.test,abc,Password must be at least 8 characters
+TC_REG_04 duplicate email,Demo,demo@shop.test,Passw0rd!,Email is already registered
+TC_REG_05 missing name,,a@shop.test,Passw0rd!,All fields are required
+TC_REG_06 missing email,Asha,,Passw0rd!,All fields are required
+TC_REG_07 missing password,Asha,a@shop.test,,All fields are required

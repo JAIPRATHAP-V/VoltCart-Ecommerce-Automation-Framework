@@ -1,0 +1,14 @@
+target/
+*.log
+screenshots/*.png
+reports/testng/
+reports/cucumber.html
+reports/newman-report.json
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.properties
+.DS_Store
+reports/newman-cli.txt

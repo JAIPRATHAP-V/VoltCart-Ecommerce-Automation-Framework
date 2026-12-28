@@ -1,0 +1,323 @@
+{
+ "info": {
+  "name": "Demo Shop API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://127.0.0.1:8080"
+  },
+  {
+   "key": "id",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "TC_API_01 GET all products",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('is list', () => { pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty; });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_02 GET one product",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products/1"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('fields', () => { pm.expect(pm.response.json()).to.include({id:1,name:'Wireless Mouse',price:599}); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_03 POST create",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\":\"Laptop Stand\",\"price\":899,\"stock\":5}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('created', () => { pm.expect(pm.response.json().name).to.eql('Laptop Stand'); pm.collectionVariables.set('id', pm.response.json().id); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_04 PUT replace",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products/{{id}}",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\":\"Stand Pro\",\"price\":999}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('replaced', () => { pm.expect(pm.response.json()).to.include({name:'Stand Pro',price:999,stock:0}); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_05 PATCH update",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products/{{id}}",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"price\":949}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('patched', () => { pm.expect(pm.response.json()).to.include({name:'Stand Pro',price:949}); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_06 DELETE",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products/{{id}}"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('empty', () => { pm.expect(pm.response.text()).to.eql(''); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_07 GET deleted",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products/{{id}}"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 404', () => pm.response.to.have.status(404));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+       "pm.test('error', () => { pm.expect(pm.response.json()).to.have.property('error'); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_08 POST missing name",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"price\":10}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_09 POST negative price",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\":\"Bad\",\"price\":-1}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_10 POST malformed",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products",
+    "body": {
+     "mode": "raw",
+     "raw": "not json"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "TC_API_11 wrong method",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/products"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status 405', () => pm.response.to.have.status(405));",
+       "pm.test('under 2s', () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+       "pm.test('JSON header', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

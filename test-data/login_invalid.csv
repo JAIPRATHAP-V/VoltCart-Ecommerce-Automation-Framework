@@ -1,0 +1,5 @@
+case,email,password,expected
+TC_LOG_02 unknown user,nobody@shop.test,Passw0rd!,Invalid email or password
+TC_LOG_03 wrong password,demo@shop.test,Wrong@123,Invalid email or password
+TC_LOG_04 empty both,,,Email and password are required
+TC_LOG_05 empty password,demo@shop.test,,Email and password are required

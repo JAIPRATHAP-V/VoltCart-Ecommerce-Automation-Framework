@@ -1,0 +1,95 @@
+newman
+
+Demo Shop API
+
+→ TC_API_01 GET all products
+  GET http://127.0.0.1:8080/api/products [200 OK, 517B, 149ms]
+  ✓  status 200
+  ✓  under 2s
+  ✓  JSON header
+  ✓  is list
+
+→ TC_API_02 GET one product
+  GET http://127.0.0.1:8080/api/products/1 [200 OK, 216B, 46ms]
+  ✓  status 200
+  ✓  under 2s
+  ✓  JSON header
+  ✓  fields
+
+→ TC_API_03 POST create
+  POST http://127.0.0.1:8080/api/products [201 Created, 224B, 58ms]
+  ✓  status 201
+  ✓  under 2s
+  ✓  JSON header
+  ✓  created
+
+→ TC_API_04 PUT replace
+  PUT http://127.0.0.1:8080/api/products/5 [200 OK, 189B, 48ms]
+  ✓  status 200
+  ✓  under 2s
+  ✓  JSON header
+  ✓  replaced
+
+→ TC_API_05 PATCH update
+  PATCH http://127.0.0.1:8080/api/products/5 [200 OK, 189B, 49ms]
+  ✓  status 200
+  ✓  under 2s
+  ✓  JSON header
+  ✓  patched
+
+→ TC_API_06 DELETE
+  DELETE http://127.0.0.1:8080/api/products/5 [204 No Content, 64B, 5ms]
+  ✓  status 204
+  ✓  under 2s
+  ✓  empty
+
+→ TC_API_07 GET deleted
+  GET http://127.0.0.1:8080/api/products/5 [404 Not Found, 159B, 44ms]
+  ✓  status 404
+  ✓  under 2s
+  ✓  JSON header
+  ✓  error
+
+→ TC_API_08 POST missing name
+  POST http://127.0.0.1:8080/api/products [400 Bad Request, 186B, 50ms]
+  ✓  status 400
+  ✓  under 2s
+  ✓  JSON header
+
+→ TC_API_09 POST negative price
+  POST http://127.0.0.1:8080/api/products [400 Bad Request, 186B, 48ms]
+  ✓  status 400
+  ✓  under 2s
+  ✓  JSON header
+
+→ TC_API_10 POST malformed
+  POST http://127.0.0.1:8080/api/products [400 Bad Request, 186B, 45ms]
+  ✓  status 400
+  ✓  under 2s
+  ✓  JSON header
+
+→ TC_API_11 wrong method
+  DELETE http://127.0.0.1:8080/api/products [405 Method Not Allowed, 169B, 46ms]
+  ✓  status 405
+  ✓  under 2s
+  ✓  JSON header
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                39 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 842ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 908B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 53ms [min: 5ms, max: 149ms, s.d.: 32ms] │
+└────────────────────────────────────────────────────────────────┘
